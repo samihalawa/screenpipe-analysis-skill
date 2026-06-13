@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screenpipe Analysis Skill"
+  short_description: "Use direct curl calls to Screenpipe public HTTP endpoints first, then MCP tools as a second layer"
+  default_prompt: "Use $screenpipe-analysis-skill for Screenpipe-based recent-work reconstruction, cross-app context recovery, and typo-heavy intent clarification. Prefer direct curl calls to SCREENPIPE_BASE_URL first, treat Screenpipe as a reachable public HTTP service rather than localhost-only, bind the server to 0.0.0.0 when remote access is required, and only use Screenpipe MCP tools as a follow-up layer after direct HTTP proof."
