@@ -1,7 +1,7 @@
 ---
 name: screenpipe-analysis-skill
 description: |
-  Analyze recent Screenpipe context through direct curl calls first, then use Screenpipe MCP tools as a secondary layer when they are already available. Use when the user wants recent-work reconstruction, cross-app context, audio/meeting recall, typo-heavy intent recovery, or evidence from Screenpipe's public HTTP endpoints rather than a localhost-only assumption.
+  Analyze recent Screenpipe context through direct curl calls first, then use Screenpipe MCP tools as a secondary layer when they are already available. Covers recent-work reconstruction, cross-app context, recall, worklogs, focus review, meeting prep & follow-up, research synthesis, shareable privacy-scrubbed recaps, and typo-heavy intent recovery from Screenpipe HTTP endpoints rather than a localhost-only assumption.
 ---
 
 # Screenpipe Analysis Skill
@@ -269,3 +269,14 @@ SOURCES
 NEXT
 - the best next action
 ```
+
+## Task Recipes (merged from 8 retired Screenpipe micro-skills)
+
+- **Recall (`recall`):** Resolve time range & timezone first, run narrow query then widen once, prefer accessibility text + parsed content separately, return timestamps & links, distinguish observed evidence from inference, report gaps honestly.
+- **Worklog (`worklog`):** Start with `activity-summary` using authoritative active minutes (never frame counts); verify outcomes with narrow queries; separate planned, observed, and externally verified work; never count background agent runs as human effort.
+- **Focus Review (`focus-review`):** Use active minutes and app/window intervals (not screenshot frequency); distinguish sustained work, meetings, breaks, and background automation; end with one pattern and one small next-day experiment without invented productivity scores.
+- **Meeting Prep (`meeting-prep`):** Confirm event/time from calendar or explicit user choice (not booking email alone); resolve participants by exact calendar identity (never first name); return prior commitments, likely purpose, and two sharp questions without modifying calendar/messages.
+- **Meeting Follow-Up (`meeting-follow-up`):** Inspect exact note/transcript; separate stated intent, agreed work, and completed work; list decisions, explicit owners/due dates only (never invent), open questions, and recording gaps; send/create events only on explicit request.
+- **Research Synthesis (`research-synthesis`):** Group observations with source pointers (a repeated claim in one conversation is 1 source); report supporting evidence, counterexamples, confidence, and one small next experiment without forcing consensus.
+- **Shareable Recap (`shareable-recap`):** Summarize outcomes then run a dedicated privacy pass replacing names/orgs with role labels and stripping emails, private domains, internal URLs, exact deal amounts, credentials, initials, and private source links.
+- **Durable Learning (`durable-learning`):** Verify original request, correction, and result; check existing skills first and save reusable corrections via `learning-keeper` (never raw transcripts, PII, or credentials).
